@@ -1,6 +1,187 @@
 <!doctype html>
-<html lang="cs">
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#dce7ff"><title>ScriptCMS</title><link rel="stylesheet" href="/assets/style.css">
-</head><body><header class="site-header"><a class="brand" href="/">&lt;/&gt; ScriptCMS</a><nav><a href="/">Domů</a><a href="/admin/">Administrace</a></nav></header><main class="public-main"><section class="hero"><span class="eyebrow">SCRIPT CMS · JAVAS EDITION</span><h1 id="page-title">Vítej na svém webu</h1><p id="page-body">Statický web spravovaný pomocí ScriptCMS JavaS.</p><a class="button primary" href="/admin/">Otevřít administraci <span aria-hidden="true">↗</span></a></section><section id="page-list" class="page-list" aria-live="polite"></section><footer class="site-footer">Běží na ScriptCMS 1.4.00 JavaS</footer></main><script type="module" src="/assets/public.js"></script></body></html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Linux Basic 15Q — Official Writeup</title>
+<style>
+:root{--bg:#0d1511;--panel:#15221a;--panel2:#1b2b21;--text:#eaf3ec;--muted:#a9b9ad;--line:#304638;--accent:#8bd5a5;--code:#09100c;--shadow:0 12px 35px #0003}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}header{padding:58px 22px 42px;background:linear-gradient(135deg,#14251b,#203d2b);border-bottom:1px solid var(--line)}
+.wrap{max-width:980px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;color:var(--accent);font-weight:750}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:.45rem 0}.lead{max-width:720px;color:#d0dfd4}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.pill{border:1px solid #6b9878;border-radius:99px;padding:4px 11px;font-size:.82rem;color:#e5f5e9}
+main{max-width:980px;margin:28px auto;padding:0 20px 70px}.notice{background:#242719;border:1px solid #66613b;padding:15px 18px;border-radius:12px;margin:20px 0;color:#f2edcf}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}.navlink{display:inline-block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:.9rem}
+section.task{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:var(--shadow)}
+h2{font-size:1.55rem;margin:0 0 5px}h3{font-size:1.1rem;margin:24px 0 8px;color:var(--accent)}
+.small{color:var(--muted);font-size:.92rem}.objective{border-left:3px solid var(--accent);padding:9px 14px;background:var(--panel2);border-radius:0 8px 8px 0}
+pre{position:relative;overflow:auto;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:15px;color:#d7f0dd;font: .9rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:2px 5px;border-radius:5px}
+pre code{padding:0;background:none}.copy{position:absolute;right:9px;top:9px;border:1px solid #496452;background:#20372a;color:var(--text);border-radius:7px;padding:5px 9px;cursor:pointer}
+.answer{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--panel2);padding:11px 13px;border:1px solid var(--line);border-radius:9px;margin:9px 0}
+.answer strong{display:block}.answer code{color:var(--accent)}.tag{font-size:.75rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--muted);text-align:center}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:600px){section.task{padding:17px}.answer{grid-template-columns:1fr}.copy{position:static;float:right}}
+@media(prefers-color-scheme:light){:root{--bg:#f3f7f4;--panel:#fff;--panel2:#edf5ef;--text:#18251c;--muted:#526357;--line:#cfddd2;--accent:#237345;--code:#101a13;--shadow:0 8px 24px #203b2812}header{background:linear-gradient(135deg,#e1f1e5,#c8e5d0)}.lead{color:#344b3b}.pill{color:#1d5935;border-color:#76a785}.notice{background:#fff8df;color:#514719;border-color:#e4d28a}pre{color:#d7f0dd}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">TryHackMe · Room walkthrough</div>
+<h1>Linux Basic 15Q</h1>
+<p class="lead">Official writeup covering the practical steps and expected answers for all five tasks. Use this guide to understand the commands and verify your results in the AttackBox terminal.</p>
+<div class="meta"><span class="pill">Beginner</span><span class="pill">Linux</span><span class="pill">5 Tasks</span><span class="pill">15 Questions</span></div>
+</div></header>
+<main>
+<div class="notice"><strong>Creator / learner note:</strong> This page contains the solutions. If you publish it publicly alongside the room, learners may see the answers before completing the exercises. Consider linking it as a post-completion writeup or keeping it available only where your room rules permit.</div>
+<nav aria-label="Task navigation">
+<a class="navlink" href="#task1">Task 1</a><a class="navlink" href="#task2">Task 2</a><a class="navlink" href="#task3">Task 3</a><a class="navlink" href="#task4">Task 4</a><a class="navlink" href="#task5">Task 5</a>
+</nav>
+
+<section class="task" id="task1">
+<div class="eyebrow">Task 01</div><h2>Meet the Linux Terminal</h2>
+<p class="objective"><strong>Objective:</strong> Identify the current user, system hostname, UID, GID and group memberships.</p>
+<h3>Step-by-step solution</h3>
+<p>Open the AttackBox terminal and run each command:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>whoami
+hostname
+id</code></pre>
+<ul>
+<li><code>whoami</code> prints the username of the current effective user.</li>
+<li><code>hostname</code> prints the machine's configured hostname.</li>
+<li><code>id</code> displays the user ID, primary group ID and supplementary groups.</li>
+</ul>
+<h3>Expected answers</h3>
+<div class="answer"><div><strong>Q1. Current username command</strong><span class="tag">Answer</span></div><code>whoami</code></div>
+<div class="answer"><div><strong>Q2. Hostname command</strong><span class="tag">Answer</span></div><code>hostname</code></div>
+<div class="answer"><div><strong>Q3. UID, GID and groups command</strong><span class="tag">Answer</span></div><code>id</code></div>
+</section>
+
+<section class="task" id="task2">
+<div class="eyebrow">Task 02</div><h2>Filesystem &amp; Navigation</h2>
+<p class="objective"><strong>Objective:</strong> Navigate the Linux filesystem and use basic directory-navigation commands.</p>
+<h3>Step-by-step solution</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code># Display the current working directory
+pwd
+
+# Move to /home and list its contents
+cd /home
+ls
+
+# Move to the filesystem root
+cd /
+
+# Return to the current user's home directory
+cd ~
+
+# Verify the current location
+pwd</code></pre>
+<ul>
+<li><code>/</code> is the root of the Linux directory tree.</li>
+<li><code>pwd</code> prints the current working directory.</li>
+<li><code>ls</code> lists directory entries. <code>ls -la</code> includes hidden entries and long-format details.</li>
+<li><code>cd</code> changes the current directory; <code>~</code> represents the current user's home directory.</li>
+</ul>
+<h3>Expected answers</h3>
+<div class="answer"><div><strong>Q1. Command that displays the current working directory</strong><span class="tag">Answer</span></div><code>pwd</code></div>
+<div class="answer"><div><strong>Q2. Command that changes the current directory</strong><span class="tag">Answer</span></div><code>cd</code></div>
+<div class="answer"><div><strong>Q3. List contents including hidden entries in long format</strong><span class="tag">Answer</span></div><code>ls -la</code></div>
+</section>
+
+<section class="task" id="task3">
+<div class="eyebrow">Task 03</div><h2>Files and Directories</h2>
+<p class="objective"><strong>Objective:</strong> Create, copy, rename and remove files and directories.</p>
+<h3>Step-by-step solution</h3>
+<p>Run the following sequence. It creates a workspace, creates a file, copies it, renames the copy and deletes the copy while keeping the original file.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>mkdir LinuxLab
+cd LinuxLab
+touch notes.txt
+cp notes.txt backup.txt
+mv backup.txt archive.txt
+rm archive.txt
+ls -la</code></pre>
+<p>After the commands finish, <code>notes.txt</code> should still exist and <code>archive.txt</code> should be absent. The directory can be removed after leaving it, if desired:</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>cd ..
+rm -r LinuxLab</code></pre>
+<p><strong>Safety:</strong> <code>rm</code> permanently removes the specified file in this exercise. Check the path before using recursive deletion such as <code>rm -r</code>.</p>
+<h3>Expected answers</h3>
+<div class="answer"><div><strong>Q1. Command that creates a directory</strong><span class="tag">Answer</span></div><code>mkdir</code></div>
+<div class="answer"><div><strong>Q2. Command that creates an empty file</strong><span class="tag">Answer</span></div><code>touch</code></div>
+<div class="answer"><div><strong>Q3. Command that copies a file</strong><span class="tag">Answer</span></div><code>cp</code></div>
+</section>
+
+<section class="task" id="task4">
+<div class="eyebrow">Task 04</div><h2>Finding Files</h2>
+<p class="objective"><strong>Objective:</strong> Search directory trees and locate executable commands.</p>
+<h3>Step-by-step solution</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code># Locate bash using the directories listed in PATH
+which bash
+
+# Search under /usr for entries named bash
+find /usr -name bash 2>/dev/null
+
+# List directories beneath /home
+find /home -type d</code></pre>
+<ul>
+<li><code>which</code> reports the path of an executable found through the current <code>PATH</code>.</li>
+<li><code>find</code> searches a directory tree. <code>-name</code> filters by name, and <code>-type d</code> selects directories.</li>
+<li><code>2&gt;/dev/null</code> redirects error messages away; it does not change the search results.</li>
+<li><code>locate</code> is another file-search tool, but it may not be installed or its database may not be populated in a minimal AttackBox. The task uses <code>find</code> as the reliable method.</li>
+</ul>
+<h3>Expected answers</h3>
+<div class="answer"><div><strong>Q1. Command that searches directory trees</strong><span class="tag">Answer</span></div><code>find</code></div>
+<div class="answer"><div><strong>Q2. Command that locates an executable in PATH</strong><span class="tag">Answer</span></div><code>which</code></div>
+<div class="answer"><div><strong>Q3. find option that selects directories</strong><span class="tag">Answer</span></div><code>-type d</code></div>
+</section>
+
+<section class="task" id="task5">
+<div class="eyebrow">Task 05</div><h2>Reading Files</h2>
+<p class="objective"><strong>Objective:</strong> Display and inspect text-file contents using common Linux utilities.</p>
+<h3>Step-by-step solution</h3>
+<p>Use <code>/etc/os-release</code>, a standard file containing operating-system identification information.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code># Display the complete file
+cat /etc/os-release
+
+# Read the file interactively; press q to quit
+less /etc/os-release
+
+# Display the first five lines
+head -n 5 /etc/os-release
+
+# Display the last five lines
+tail -n 5 /etc/os-release</code></pre>
+<ul>
+<li><code>cat</code> writes the file contents to standard output.</li>
+<li><code>less</code> opens an interactive pager; press <code>q</code> to exit.</li>
+<li><code>head</code> displays the beginning of a file.</li>
+<li><code>tail</code> displays the end of a file.</li>
+</ul>
+<h3>Expected answers</h3>
+<div class="answer"><div><strong>Q1. Command that prints a text file's contents</strong><span class="tag">Answer</span></div><code>cat</code></div>
+<div class="answer"><div><strong>Q2. Command that displays the first lines</strong><span class="tag">Answer</span></div><code>head</code></div>
+<div class="answer"><div><strong>Q3. Command that displays the last lines</strong><span class="tag">Answer</span></div><code>tail</code></div>
+</section>
+
+<section class="task">
+<div class="eyebrow">Completion</div><h2>Room summary</h2>
+<p>You have practised basic terminal identification, filesystem navigation, file management, file searching and reading text files.</p>
+<p>These commands are foundational Linux skills. Continue practising them in a safe lab environment and consult each command's manual page with <code>man command</code> when you want to explore additional options.</p>
+</section>
+</main>
+<footer>Linux Basic 15Q · Official Writeup · Educational use</footer>
+<script>
+function copyCode(button){
+ const code=button.parentElement.querySelector("code").innerText;
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(code).then(()=>{button.textContent="Copied";setTimeout(()=>button.textContent="Copy",1200)});
+ }else{
+  const area=document.createElement("textarea");area.value=code;document.body.appendChild(area);area.select();
+  try{document.execCommand("copy");button.textContent="Copied";setTimeout(()=>button.textContent="Copy",1200)}catch(e){button.textContent="Select code"}
+  area.remove();
+ }
+}
+</script>
+</body></html>
